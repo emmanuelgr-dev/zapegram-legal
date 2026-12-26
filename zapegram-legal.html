@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zapegram — Centro Legal y Privacidad</title>
+  <style>
+    :root {
+      --bg: #0b0a10;
+      --card: #14121d;
+      --border: #262238;
+      --text: #eae8f2;
+      --muted: #9e99b3;
+      --pink: #ff2e93;
+      --gold: #ffb800;
+      --cyan: #00e5ff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top center, #1b132b 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 10, 16, 0.85);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--pink), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .beta-pill {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 184, 0, 0.45);
+      color: var(--gold);
+      background: rgba(255, 184, 0, 0.08);
+    }
+
+    nav {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    nav button {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    nav button:hover {
+      color: var(--text);
+      border-color: var(--pink);
+    }
+
+    nav button.active {
+      color: #fff;
+      border-color: var(--pink);
+      background: rgba(255, 46, 147, 0.16);
+      box-shadow: 0 0 12px rgba(255, 46, 147, 0.25);
+    }
+
+    main {
+      max-width: 900px;
+      margin: 2rem auto 4rem;
+      padding: 0 1.25rem;
+    }
+
+    .hero {
+      margin-bottom: 1.75rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      margin-bottom: 0.4rem;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.75rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      display: none;
+    }
+
+    .card.active { display: block; }
+
+    h2 {
+      font-size: 1.35rem;
+      margin-bottom: 0.75rem;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    h3 {
+      font-size: 1.02rem;
+      color: var(--gold);
+      margin: 1.4rem 0 0.45rem;
+    }
+
+    p { margin-bottom: 0.75rem; color: #d7d3e6; }
+
+    ul {
+      margin: 0.5rem 0 1rem 1.25rem;
+      color: #d7d3e6;
+    }
+
+    li { margin-bottom: 0.4rem; }
+
+    .highlight {
+      border-left: 3px solid var(--cyan);
+      background: rgba(0, 229, 255, 0.06);
+      padding: 0.85rem 1rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1rem 0;
+      font-size: 0.92rem;
+    }
+
+    a {
+      color: var(--cyan);
+      text-decoration: none;
+    }
+
+    a:hover { text-decoration: underline; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 2rem 1rem 3rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-badge">Zapegram</span>
+        <span class="beta-pill">Beta Legal</span>
+      </div>
+      <nav id="tabs">
+        <button class="active" data-target="privacidad">Privacidad</button>
+        <button data-target="terminos">Términos</button>
+        <button data-target="normas">Normas</button>
+        <button data-target="eliminacion">Eliminar cuenta</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>Centro Legal y de Privacidad</h1>
+      <p>Última actualización: 26 de diciembre de 2026 · Contacto oficial: <a href="mailto:zapegram.app@gmail.com">zapegram.app@gmail.com</a></p>
+    </div>
+
+    <!-- 1. POLÍTICA DE PRIVACIDAD -->
+    <section id="privacidad" class="card active">
+      <h2>Política de Privacidad</h2>
+      <p>En <strong>Zapegram</strong> respetamos tu privacidad y nos comprometemos a proteger tus datos personales conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP) y estándares internacionales aplicables.</p>
+
+      <h3>1. Datos que recopilamos</h3>
+      <ul>
+        <li><strong>Datos de cuenta:</strong> correo electrónico (para autenticación y envío de códigos OTP), nombre de usuario (<code>@username</code>) y foto de perfil.</li>
+        <li><strong>Contenido generado por el usuario:</strong> publicaciones (texto, imágenes, audio, <em>feeling</em>, categoría y hashtags), comentarios, menciones y reacciones (<em>Zapes</em>).</li>
+        <li><strong>Preferencias del Árbol Algorítmico:</strong> temas de interés, pesos de ramas e interacciones necesarias para personalizar tu feed.</li>
+        <li><strong>Reportes y seguridad:</strong> registros de reportes enviados para fines exclusivos de moderación y prevención de abuso.</li>
+      </ul>
+
+      <h3>2. Cómo usamos tu información</h3>
+      <ul>
+        <li>Crear y proteger tu cuenta mediante verificación por correo electrónico (OTP).</li>
+        <li>Personalizar tu feed y construir tu Árbol Algorítmico de intereses.</li>
+        <li>Enviar notificaciones dentro de la app (como menciones, Zapes o nuevos seguidores).</li>
+        <li>Moderar contenido reportado y mantener segura la comunidad.</li>
+      </ul>
+
+      <h3>3. Almacenamiento y terceros</h3>
+      <p>Zapegram utiliza <strong>Supabase</strong> como proveedor de infraestructura para autenticación, base de datos y almacenamiento de archivos, con cifrado en tránsito (TLS) y políticas de seguridad a nivel de fila (RLS). <strong>No vendemos ni compartimos tus datos personales con terceros con fines publicitarios.</strong></p>
+
+      <h3>4. Tus derechos (Derechos ARCO)</h3>
+      <p>Puedes acceder, rectificar, cancelar u oponerte al tratamiento de tus datos personales en cualquier momento escribiendo a <a href="mailto:zapegram.app@gmail.com">zapegram.app@gmail.com</a> desde el correo asociado a tu cuenta.</p>
+    </section>
+
+    <!-- 2. TÉRMINOS Y CONDICIONES -->
+    <section id="terminos" class="card">
+      <h2>Términos y Condiciones de Uso</h2>
+      <div class="highlight">
+        <strong>Aviso de Versión Beta:</strong> Zapegram se encuentra actualmente en fase Beta. Las funciones, el diseño y el algoritmo pueden cambiar sin previo aviso, y el servicio se ofrece "tal cual" mientras perfeccionamos la plataforma.
+      </div>
+
+      <h3>1. Elegibilidad</h3>
+      <p>Para crear una cuenta en Zapegram debes tener al menos <strong>13 años</strong> (o la edad mínima legal en tu país). Eres responsable de mantener segura tu cuenta y la actividad que ocurra en ella.</p>
+
+      <h3>2. Tu contenido</h3>
+      <p>Conservas la propiedad total de las fotos, textos y archivos que publicas en Zapegram. Al publicar, nos otorgas una licencia limitada, no exclusiva y revocable para mostrar, almacenar y distribuir ese contenido dentro de la aplicación mientras permanezca publicado.</p>
+
+      <h3>3. Conducta prohibida</h3>
+      <ul>
+        <li>Suplantar la identidad de otras personas o marcas.</li>
+        <li>Intentar vulnerar la seguridad, realizar ingeniería inversa abusiva, scraping automatizado o spam.</li>
+        <li>Publicar contenido ilegal, violento, sexualmente explícito no consentido o que incite al odio o acoso.</li>
+      </ul>
+
+      <h3>4. Suspensión y terminación</h3>
+      <p>Nos reservamos el derecho de ocultar publicaciones o suspender cuentas que incumplan estos Términos o las Normas de la Comunidad, sin perjuicio de las acciones legales correspondientes en casos graves.</p>
+    </section>
+
+    <!-- 3. NORMAS DE LA COMUNIDAD -->
+    <section id="normas" class="card">
+      <h2>Normas de la Comunidad y Moderación</h2>
+      <p>Queremos que Zapegram sea un espacio creativo, auténtico y seguro. Todas las publicaciones están sujetas a nuestras reglas de convivencia:</p>
+
+      <ul>
+        <li><strong>Cero tolerancia al acoso y odio:</strong> No se permiten amenazas, bullying, doxxing ni ataques contra personas o grupos.</li>
+        <li><strong>Contenido seguro:</strong> Está estrictamente prohibido el contenido ilegal, la explotación o abuso infantil (CSAM), la violencia gráfica extrema y el contenido sexual explícito.</li>
+        <li><strong>Respeto y propiedad intelectual:</strong> No publiques material privado de terceros sin consentimiento ni infrinjas derechos de autor de forma maliciosa.</li>
+        <li><strong>Sin spam:</strong> Evita publicaciones repetitivas, enlaces maliciosos o manipulación artificial de Zapes.</li>
+      </ul>
+
+      <h3>Sistema de reportes</h3>
+      <p>Cualquier usuario puede reportar una publicación directamente desde el menú de la tarjeta. Nuestro equipo de moderación revisa los reportes pendientes y puede descartarlos u ocultar de inmediato las publicaciones infractoras.</p>
+    </section>
+
+    <!-- 4. ELIMINACIÓN DE CUENTA -->
+    <section id="eliminacion" class="card">
+      <h2>Eliminación de Cuenta y Datos</h2>
+      <p>Tienes derecho a eliminar tu cuenta y todos los datos asociados en cualquier momento.</p>
+
+      <h3>¿Cómo solicitar la eliminación?</h3>
+      <ul>
+        <li><strong>Desde la aplicación:</strong> Ve a tu Perfil → Menú → Configuración → Eliminar cuenta (si la opción está habilitada en tu versión).</li>
+        <li><strong>Por correo electrónico:</strong> Envía un mensaje a <a href="mailto:zapegram.app@gmail.com?subject=Solicitud%20de%20eliminaci%C3%B3n%20de%20cuenta%20Zapegram">zapegram.app@gmail.com</a> desde el correo registrado en tu cuenta con el asunto <em>"Solicitud de eliminación de cuenta Zapegram"</em> e indicando tu <code>@username</code>.</li>
+      </ul>
+
+      <h3>¿Qué datos se eliminan?</h3>
+      <p>En un plazo máximo de <strong>7 días hábiles</strong> tras verificar tu identidad, eliminaremos de forma permanente tu perfil, publicaciones, imágenes subidas, ramas del Árbol Algorítmico, menciones y notificaciones. Únicamente podríamos conservar registros mínimos anonimizados de reportes si es estrictamente necesario por seguridad o requerimiento legal.</p>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Zapegram · Todos los derechos reservados.
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll('#tabs button');
+    const cards = document.querySelectorAll('main .card');
+
+    function showTab(id) {
+      buttons.forEach(b => b.classList.toggle('active', b.dataset.target === id));
+      cards.forEach(c => c.classList.toggle('active', c.id === id));
+      history.replaceState(null, '', '#' + id);
+    }
+
+    buttons.forEach(btn => btn.addEventListener('click', () => showTab(btn.dataset.target)));
+
+    const initial = location.hash.replace('#', '');
+    if (['privacidad', 'terminos', 'normas', 'eliminacion'].includes(initial)) {
+      showTab(initial);
+    }
+  </script>
+</body>
+</html>
